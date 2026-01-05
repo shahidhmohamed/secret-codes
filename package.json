@@ -1,0 +1,18 @@
+{
+  "name": "secret_codes",
+  "version": "1.0.0",
+  "description": "Secret codes management",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "cd frontend && yarn install",
+    "dev": "cd frontend && yarn dev",
+    "build": "cd frontend && yarn build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "frappe-ui": "^0.1.248"
+  }
+}
