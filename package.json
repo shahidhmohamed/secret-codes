@@ -14,5 +14,8 @@
   "license": "ISC",
   "dependencies": {
     "frappe-ui": "^0.1.248"
+  },
+  "resolutions": {
+    "@iconify/utils": "2.1.24"
   }
 }
