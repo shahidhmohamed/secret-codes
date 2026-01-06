@@ -15,9 +15,13 @@ const routes = [
 	},
 ]
 
+const basePath = window?.location?.pathname?.startsWith("/app/secret-codes")
+        ? "/app/secret-codes"
+        : import.meta.env.BASE_URL || "/"
+
 const router = createRouter({
-	history: createWebHistory("/frontend"),
-	routes,
+        history: createWebHistory(basePath),
+        routes,
 })
 
 router.beforeEach(async (to, from, next) => {
