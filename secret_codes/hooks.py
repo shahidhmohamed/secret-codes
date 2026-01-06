@@ -247,5 +247,7 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
-
-# website_route_rules = [{'from_route': '/frontend/<path:app_path>', 'to_route': 'frontend'}, {'from_route': '/frontend/<path:app_path>', 'to_route': 'frontend'}, {'from_route': '/frontend/<path:app_path>', 'to_route': 'frontend'}, {'from_route': '/frontend/<path:app_path>', 'to_route': 'frontend'},]  
+website_route_rules = [
+        {"from_route": "/app/secret-codes", "to_route": "frontend"},
+        {"from_route": "/app/secret-codes/<path:app_path>", "to_route": "frontend"},
+]
