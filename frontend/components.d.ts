@@ -8,7 +8,30 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppSidebar: typeof import('./src/components/AppSidebar.vue')['default']
+    Checkbox: typeof import('./src/components/Checkbox.vue')['default']
+    ClickHouseIcon: typeof import('./src/components/Icons/ClickHouseIcon.vue')['default']
+    CollapseSidebar: typeof import('./src/components/Icons/CollapseSidebar.vue')['default']
+    ConfirmDialog: typeof import('./src/components/ConfirmDialog.vue')['default']
+    CSVIcon: typeof import('./src/components/Icons/CSVIcon.vue')['default']
+    DashboardMenuButton: typeof import('./src/components/DashboardMenuButton.vue')['default']
+    DashboardNavbarButtons: typeof import('./src/components/DashboardNavbarButtons.vue')['default']
+    DuckDBIcon: typeof import('./src/components/Icons/DuckDBIcon.vue')['default']
+    FrappeCloudIcon: typeof import('./src/components/FrappeCloudIcon.vue')['default']
+    FrappeLogo: typeof import('./src/components/Icons/FrappeLogo.vue')['default']
+    IndicatorIcon: typeof import('./src/components/Icons/IndicatorIcon.vue')['default']
+    JoinFullIcon: typeof import('./src/components/Icons/JoinFullIcon.vue')['default']
+    JoinInnerIcon: typeof import('./src/components/Icons/JoinInnerIcon.vue')['default']
+    JoinLeftIcon: typeof import('./src/components/Icons/JoinLeftIcon.vue')['default']
+    JoinRightIcon: typeof import('./src/components/Icons/JoinRightIcon.vue')['default']
+    MariaDBIcon: typeof import('./src/components/Icons/MariaDBIcon.vue')['default']
+    PostgreSQLIcon: typeof import('./src/components/Icons/PostgreSQLIcon.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    SidebarLink: typeof import('./src/components/SidebarLink.vue')['default']
+    SQLiteIcon: typeof import('./src/components/Icons/SQLiteIcon.vue')['default']
+    Switch: typeof import('./src/components/Switch.vue')['default']
+    Toast: typeof import('./src/components/Toast.vue')['default']
+    UserDropdown: typeof import('./src/components/UserDropdown.vue')['default']
   }
 }

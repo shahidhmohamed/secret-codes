@@ -1,0 +1,2 @@
+import{e as a,x as r,h as n,i as e,t as c,o as l}from"./index-xmxbagiO.js";const u={class:"max-w-3xl py-12 mx-auto"},i={class:"font-semibold text-lg mb-2"},_={__name:"User",setup(d){const t=r(),o=a(()=>String(t.params.userId||""));return(m,s)=>(l(),n("div",u,[e("h2",i,"User "+c(o.value),1),s[0]||(s[0]=e("p",{class:"text-gray-600"},"No user details wired yet.",-1))]))}};export{_ as default};
+//# sourceMappingURL=User-SNAgaGVV.js.map

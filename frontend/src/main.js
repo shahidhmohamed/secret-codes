@@ -1,50 +1,33 @@
-import { createApp } from "vue"
+import { frappeRequest, setConfig } from "frappe-ui";
+import { GridItem, GridLayout } from "grid-layout-plus";
+import { createPinia } from "pinia";
+import { createApp } from "vue";
+import App from "./App.vue";
+import { registerControllers, registerGlobalComponents } from "./globals.ts";
+import "./index.css";
+import router from "./router";
+// import { translationPlugin } from "./translation.ts";
 
-import App from "./App.vue"
-import router from "./router"
-import { initSocket } from "./socket"
+setConfig("resourceFetcher", frappeRequest);
 
-import {
-	Alert,
-	Badge,
-	Button,
-	Dialog,
-	ErrorMessage,
-	FormControl,
-	Input,
-	TextInput,
-	frappeRequest,
-	pageMetaPlugin,
-	resourcesPlugin,
-	setConfig,
-} from "frappe-ui"
+const app = createApp(App);
+const pinia = createPinia();
 
-import "./index.css"
+app.use(pinia);
+app.use(router);
+app.component("grid-layout", GridLayout);
+app.component("grid-item", GridItem);
 
-const globalComponents = {
-	Button,
-	TextInput,
-	Input,
-	FormControl,
-	ErrorMessage,
-	Dialog,
-	Alert,
-	Badge,
-}
+app.config.errorHandler = (err, vm, info) => {
+	console.groupCollapsed("Unhandled Error in: ", info);
+	console.error("Context:", vm);
+	console.error("Error:", err);
+	console.groupEnd();
+	return false;
+};
 
-const app = createApp(App)
+registerGlobalComponents(app);
+registerControllers(app);
 
-setConfig("resourceFetcher", frappeRequest)
-
-app.use(router)
-app.use(resourcesPlugin)
-app.use(pageMetaPlugin)
-
-const socket = initSocket()
-app.config.globalProperties.$socket = socket
-
-for (const key in globalComponents) {
-	app.component(key, globalComponents[key])
-}
-
-app.mount("#app")
+app.mount("#app");
+// app.use(translationPlugin);

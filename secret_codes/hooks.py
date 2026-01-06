@@ -11,15 +11,14 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "secret_codes",
-# 		"logo": "/assets/secret_codes/logo.png",
-# 		"title": "Secret Codes",
-# 		"route": "/secret_codes",
-# 		"has_permission": "secret_codes.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "secret_codes",
+		"logo": "/assets/secret_codes/frontend/235x235.png",
+		"title": "Secret Codes",
+		"route": "/frontend/Products",
+	}
+]
 
 # Includes in <head>
 # ------------------
@@ -248,6 +247,6 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 website_route_rules = [
-        {"from_route": "/app/secret-codes", "to_route": "frontend"},
-        {"from_route": "/app/secret-codes/<path:app_path>", "to_route": "frontend"},
+        {"from_route": "/frontend", "to_route": "frontend"},
+        {"from_route": "/frontend/<path:app_path>", "to_route": "frontend"},
 ]

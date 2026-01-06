@@ -1,44 +1,72 @@
-import { userResource } from "@/data/user"
-import { createRouter, createWebHistory } from "vue-router"
-import { session } from "./data/session"
+import { userResource } from "@/data/user";
+import { createRouter, createWebHistory } from "vue-router";
+import session from "./session.ts";
 
 const routes = [
 	{
 		path: "/",
 		name: "Home",
-		component: () => import("@/pages/Home.vue"),
+		redirect: "/Products",
+		component: () => import("./pages/Home.vue"),
 	},
 	{
 		name: "Login",
 		path: "/account/login",
-		component: () => import("@/pages/Login.vue"),
+		component: () => import("./pages/Login.vue"),
 	},
-]
+	{
+		name: "User",
+		path: "/users/:userId",
+		component: () => import("./pages/User.vue"),
+	},
+	{
+		name: "Products",
+		path: "/Products",
+		component: () => import("./pages/Product.vue"),
+	},
 
-const basePath = window?.location?.pathname?.startsWith("/app/secret-codes")
-        ? "/app/secret-codes"
-        : import.meta.env.BASE_URL || "/"
+	{
+		name: "SecretCodes",
+		path: "/SecretCodes",
+		component: () => import("./pages/SecretCode.vue"),
+	},
+];
 
-const router = createRouter({
-        history: createWebHistory(basePath),
-        routes,
-})
+let router = createRouter({
+	history: createWebHistory("/frontend"),
+	// @ts-ignore
+	routes,
+});
+router.beforeEach(async (to, _, next) => {
+	!session.initialized && (await session.initialize());
 
-router.beforeEach(async (to, from, next) => {
-	let isLoggedIn = session.isLoggedIn
-	try {
-		await userResource.promise
-	} catch (error) {
-		isLoggedIn = false
+	if (to.meta.isGuestView && !session.isLoggedIn && to.name !== "Login") {
+		// if page is allowed for guest, and is not login page, allow
+		return next();
 	}
 
-	if (to.name === "Login" && isLoggedIn) {
-		next({ name: "Home" })
-	} else if (to.name !== "Login" && !isLoggedIn) {
-		next({ name: "Login" })
-	} else {
-		next()
+	// route to login page if not logged in
+	if (!session.isLoggedIn) {
+		// if in dev mode, open login page
+		if (import.meta.env.DEV) {
+			return to.fullPath === "/login" ? next() : next("/login");
+		}
+		// redirect to frappe login page, for oauth and signup
+		window.location.href = "/login";
+		return next(false);
 	}
-})
 
-export default router
+	to.path === "/login" ? next("/") : next();
+});
+
+const _fetch = window.fetch;
+window.fetch = async function () {
+	// @ts-ignore
+	const res = await _fetch(...arguments);
+	if (res.status === 403 && (!document.cookie || document.cookie.includes("user_id=Guest"))) {
+		session.resetSession();
+		router.push("/login");
+	}
+	return res;
+};
+export default router;

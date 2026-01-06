@@ -1,0 +1,2 @@
+import{r as c,e as a,c as u,q as t,v as n}from"./index-xmxbagiO.js";function r(){let e=new URLSearchParams(document.cookie.split("; ").join("&")).get("user_id");return e==="Guest"&&(e=null),e}const o=c({login:u({url:"login",makeParams({email:s,password:e}){return{usr:s,pwd:e}},onSuccess(s){t.reload(),o.user=r(),o.login.reset(),n.replace(s.default_route||"/")}}),logout:u({url:"logout",onSuccess(){t.reset(),o.user=r(),n.replace({name:"Login"})}}),user:r(),isLoggedIn:a(()=>!!o.user)});export{o as s};
+//# sourceMappingURL=session-DCKE0ULp.js.map
